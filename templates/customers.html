@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Customers · DriveNow{% endblock %}
+{% block topbar_title %}Customers{% endblock %}
+
+{% block content %}
+
+<section class="grid two">
+  <article class="card anim-card">
+    <h2>Add Customer</h2>
+    <form method="post" class="form">
+      <label>
+        Full Name
+        <input name="customer_name" required maxlength="100" placeholder="Enter customer name">
+      </label>
+      <label>
+        Phone
+        <input name="phone" maxlength="15" placeholder="e.g. 9876543210">
+      </label>
+      <label>
+        Address
+        <textarea name="address" rows="2" placeholder="Full address"></textarea>
+      </label>
+      <label>
+        Driving License
+        <input name="driving_license" maxlength="50" placeholder="License number">
+      </label>
+      <label>
+        UPI ID
+        <input name="upi_id" maxlength="100" placeholder="name@upi">
+      </label>
+      <button type="submit" class="btn primary">Add Customer</button>
+    </form>
+  </article>
+
+  <article class="card anim-card">
+    <h2>Customer Directory</h2>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>License</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in customers %}
+          <tr>
+            <td>{{ c.customer_id }}</td>
+            <td>{{ c.customer_name }}</td>
+            <td>{{ c.phone or '—' }}</td>
+            <td>{{ c.driving_license or '—' }}</td>
+            <td>{{ c.created_at | dt }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="muted" style="text-align:center;padding:32px;">No customers yet. Add one using the form.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

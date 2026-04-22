@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · DriveNow{% endblock %}
+{% block topbar_title %}Dashboard{% endblock %}
+{% block topbar_stats %}
+<div class="topbar-stat">
+  <span class="stat-dot" id="healthDotTop"></span>
+  <span>System Online</span>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="grid stats" style="margin-bottom: 32px;">
+  <article class="card stat anim-card">
+    <div class="stat-icon blue">👥</div>
+    <h2>Customers</h2>
+    <p class="stat-value">{{ customers if customers is not none else '—' }}</p>
+  </article>
+
+  <article class="card stat anim-card">
+    <div class="stat-icon green">🚗</div>
+    <h2>Cars in Fleet</h2>
+    <p class="stat-value">{{ cars if cars is not none else '—' }}</p>
+  </article>
+
+  <article class="card stat anim-card">
+    <div class="stat-icon yellow">📋</div>
+    <h2>Active Bookings</h2>
+    <p class="stat-value">{{ active_bookings if active_bookings is not none else '—' }}</p>
+  </article>
+
+  <article class="card stat anim-card">
+    <div class="stat-icon red">🔧</div>
+    <h2>Pending Service</h2>
+    <p class="stat-value">{{ pending_service if pending_service is not none else '—' }}</p>
+  </article>
+</section>
+
+
+{% endblock %}

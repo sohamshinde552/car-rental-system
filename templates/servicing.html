@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Servicing · DriveNow{% endblock %}
+{% block topbar_title %}Servicing{% endblock %}
+
+{% block content %}
+
+<section class="card anim-card">
+  <h2>Service Records</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Car</th>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Service Status</th>
+          <th>Car Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in servicing %}
+        <tr>
+          <td>{{ s.service_id }}</td>
+          <td>{{ s.car_name }} <span class="muted">({{ s.car_numberplate }})</span></td>
+          <td>{{ s.service_date | dt }}</td>
+          <td>{{ s.service_type }}</td>
+          <td><span class="pill pill-{{ s.status }}">{{ s.status }}</span></td>
+          <td><span class="pill pill-{{ s.car_status }}">{{ s.car_status }}</span></td>
+          <td>
+            {% if s.status == 'pending' %}
+            <form method="post" class="inline">
+              <input type="hidden" name="service_id" value="{{ s.service_id }}">
+              <button type="submit" class="btn small primary">Mark Done</button>
+            </form>
+            {% else %}
+            <span class="muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="muted" style="text-align:center;padding:32px;">No service records yet. They appear automatically after 10 completed bookings per car.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
